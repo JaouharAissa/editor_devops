@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: threejs-editor
+  namespace: threejs-editor
+  labels:
+    app: threejs-editor
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: threejs-editor
+  template:
+    metadata:
+      labels:
+        app: threejs-editor
+    spec:
+      containers:
+        - name: threejs-editor
+          image: DOCKERHUB_USERNAME/threejs-editor:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3
+

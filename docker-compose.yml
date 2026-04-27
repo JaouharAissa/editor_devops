@@ -1,0 +1,11 @@
+services:
+  threejs-editor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: threejs-editor:local
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+
